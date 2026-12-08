@@ -3,6 +3,7 @@ CREATE EXTENSION IF NOT EXISTS "pgcrypto";
 
 CREATE TABLE tienda (
     id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    codigo_tienda varchar(255) NOT NULL,
     nombre VARCHAR(120) NOT NULL,
     slug VARCHAR(120) NOT NULL UNIQUE,
     estado VARCHAR(20) NOT NULL DEFAULT 'ACTIVO',
@@ -19,3 +20,19 @@ CREATE TABLE tienda (
 
 CREATE UNIQUE INDEX IF NOT EXISTS idx_tienda_slug ON tienda (slug);
 CREATE INDEX IF NOT EXISTS idx_tienda_estado ON tienda (estado);
+CREATE UNIQUE INDEX IF NOT EXISTS idx_tienda_codigo ON tienda (codigo_tienda);
+
+
+CREATE TABLE IF NOT EXISTS usuario (
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    tienda_id UUID NOT NULL,
+    username VARCHAR(255) NOT NULL,
+    password_hash VARCHAR(255) NOT NULL,
+    activo BOOLEAN DEFAULT TRUE,
+    fecha_creacion TIMESTAMP WITHOUT TIME ZONE,
+    fecha_actualizacion TIMESTAMP WITHOUT TIME ZONE,
+    CONSTRAINT fk_usuario_tienda FOREIGN KEY (tienda_id) REFERENCES tienda (id),
+    CONSTRAINT uk_usuario_tienda_username UNIQUE (tienda_id, username)
+);
+
+CREATE INDEX IF NOT EXISTS idx_usuario_tienda ON usuario (tienda_id);

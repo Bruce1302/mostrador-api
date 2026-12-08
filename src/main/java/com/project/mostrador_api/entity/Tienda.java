@@ -16,7 +16,8 @@ import java.util.UUID;
     name = "tienda",
     indexes = {
         @Index(name = "idx_tienda_slug", columnList = "slug", unique = true),
-        @Index(name = "idx_tienda_estado", columnList = "estado")
+        @Index(name = "idx_tienda_estado", columnList = "estado"),
+        @Index(name = "idx_tienda_codigo", columnList = "codigo_tienda", unique = true)
     }
 )
 public class Tienda extends AuditoriaBase {
@@ -26,6 +27,9 @@ public class Tienda extends AuditoriaBase {
     @EqualsAndHashCode.Include
     @Column(name = "id", updatable = false, nullable = false)
     private UUID id;
+
+    @Column(name = "codigo_tienda", nullable = false, unique = true)
+    private String codigoTienda;
 
     @Column(name = "nombre", nullable = false, length = 120)
     private String nombre;
