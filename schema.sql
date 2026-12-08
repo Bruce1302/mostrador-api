@@ -36,3 +36,16 @@ CREATE TABLE IF NOT EXISTS usuario (
 );
 
 CREATE INDEX IF NOT EXISTS idx_usuario_tienda ON usuario (tienda_id);
+
+CREATE TABLE IF NOT EXISTS categoria (
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    tienda_id UUID NOT NULL,
+    nombre VARCHAR(255) NOT NULL,
+    activo BOOLEAN DEFAULT TRUE,
+    fecha_creacion TIMESTAMP WITHOUT TIME ZONE,
+    fecha_actualizacion TIMESTAMP WITHOUT TIME ZONE,
+    CONSTRAINT fk_categoria_tienda FOREIGN KEY (tienda_id) REFERENCES tienda (id),
+    CONSTRAINT uk_categoria_tienda_nombre UNIQUE (tienda_id, nombre)
+);
+
+CREATE INDEX IF NOT EXISTS idx_categoria_tienda ON categoria (tienda_id);
