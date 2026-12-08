@@ -76,3 +76,15 @@ CREATE INDEX IF NOT EXISTS idx_producto_tienda ON producto (tienda_id);
 CREATE INDEX IF NOT EXISTS idx_producto_categoria ON producto (categoria_id);
 CREATE INDEX IF NOT EXISTS idx_producto_vitrina
     ON producto (tienda_id, activo, disponible, destacado, fecha_creacion);
+
+CREATE TABLE IF NOT EXISTS producto_imagen (
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    producto_id UUID NOT NULL,
+    url VARCHAR(255) NOT NULL,
+    orden INTEGER NOT NULL,
+    CONSTRAINT fk_producto_imagen_producto FOREIGN KEY (producto_id) REFERENCES producto (id) ON DELETE CASCADE,
+    CONSTRAINT uk_producto_imagen_orden UNIQUE (producto_id, orden),
+    CONSTRAINT chk_producto_imagen_orden CHECK (orden BETWEEN 1 AND 4)
+);
+
+CREATE INDEX IF NOT EXISTS idx_producto_imagen_producto ON producto_imagen (producto_id, orden);
