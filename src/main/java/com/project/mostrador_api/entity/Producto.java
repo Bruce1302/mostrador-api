@@ -58,6 +58,9 @@ public class Producto extends AuditoriaBase {
     @Column(name = "medidas")
     private String medidas;
 
+    @Column(name = "tamanos")
+    private String tamanos;
+
     @Column(name = "material")
     private String material;
 

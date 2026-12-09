@@ -61,6 +61,7 @@ CREATE TABLE IF NOT EXISTS producto (
     colores VARCHAR(255),
     sabores VARCHAR(255),
     medidas VARCHAR(255),
+    tamanos varchar(255),
     material VARCHAR(255),
     detalles_extra text,
     disponible BOOLEAN NOT NULL DEFAULT TRUE,
