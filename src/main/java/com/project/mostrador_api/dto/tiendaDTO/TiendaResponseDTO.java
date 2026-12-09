@@ -1,9 +1,15 @@
 package com.project.mostrador_api.dto.tiendaDTO;
 
 import com.project.mostrador_api.enums.EstadoTienda;
+import lombok.*;
 
 import java.util.UUID;
 
+@Getter
+@Setter
+@NoArgsConstructor
+@AllArgsConstructor
+@Builder
 public class TiendaResponseDTO {
 
     private UUID id;

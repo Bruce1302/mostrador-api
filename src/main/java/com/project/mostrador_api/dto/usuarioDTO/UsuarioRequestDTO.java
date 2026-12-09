@@ -10,9 +10,6 @@ import lombok.*;
 @Builder
 public class UsuarioRequestDTO {
 
-    @NotBlank(message = "El codigo de tienda es obligatorio")
-    private String codigoTienda;
-
     @NotBlank(message = "El nombre de usuario es obligatorio")
     private String username;
 
