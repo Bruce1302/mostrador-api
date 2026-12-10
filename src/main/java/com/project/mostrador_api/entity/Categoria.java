@@ -2,6 +2,7 @@ package com.project.mostrador_api.entity;
 
 import jakarta.persistence.*;
 import lombok.*;
+import org.hibernate.annotations.Filter;
 
 import java.util.UUID;
 
@@ -12,6 +13,7 @@ import java.util.UUID;
 @AllArgsConstructor
 @Builder
 @Entity
+@Filter(name = "tenantFilter", condition = "tienda_id = :tenantId")
 @Table(
     name = "categoria",
     uniqueConstraints = {
