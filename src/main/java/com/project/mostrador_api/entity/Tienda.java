@@ -40,7 +40,7 @@ public class Tienda extends AuditoriaBase {
     @Enumerated(EnumType.STRING)
     @Column(name = "estado", nullable = false, length = 20)
     @Builder.Default
-    private EstadoTienda estado = EstadoTienda.ACTIVO;
+    private EstadoTienda estado = EstadoTienda.ACTIVA;
 
     @Column(name = "whatsapp", nullable = false, length = 25)
     private String whatsapp;
