@@ -1,5 +1,6 @@
 package com.project.mostrador_api.mapper;
 
+import com.project.mostrador_api.dto.tiendaDTO.TiendaPublicaResponseDTO;
 import com.project.mostrador_api.dto.tiendaDTO.TiendaRequestDTO;
 import com.project.mostrador_api.dto.tiendaDTO.TiendaResponseDTO;
 import com.project.mostrador_api.entity.Tienda;
@@ -17,4 +18,6 @@ public interface TiendaMapper {
     Tienda toEntity(TiendaRequestDTO dto);
 
     List<TiendaResponseDTO> toDtoList(List<Tienda> tiendas);
+
+    TiendaPublicaResponseDTO toPublicDto(Tienda tienda);
 }

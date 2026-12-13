@@ -39,7 +39,7 @@ public class ProductoService {
     @Transactional(readOnly = true)
     public Page<ProductoResponseDTO> listar(UUID categoriaId, String buscar, Pageable pageable)
     {
-        String filtroBuscar = (buscar != null && !buscar.isBlank()) ? buscar.trim() : null;
+        String filtroBuscar = (buscar != null && !buscar.isBlank()) ? buscar.trim() : "";
         Page<Producto> pagina = productoRepository.listarParaDashboard(categoriaId, filtroBuscar, pageable);
 
         List<UUID> productoIds = pagina.getContent().stream()

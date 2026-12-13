@@ -9,6 +9,7 @@ import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 
+import java.util.Optional;
 import java.util.UUID;
 
 @Repository
@@ -37,5 +38,8 @@ public interface ProductoRepository extends JpaRepository<Producto, UUID> {
             ORDER BY p.destacado DESC, p.fechaCreacion DESC
             """)
     Page<Producto> listarParaVitrinaPublica(@Param("tiendaId") UUID tiendaId, @Param("categoriaId") UUID categoriaId, @Param("buscar") String buscar, @Param("soloDisponibles") boolean soloDisponibles, Pageable pageable);
+
+    @EntityGraph(attributePaths = {"categoria"})
+    Optional<Producto> findByIdAndTiendaIdAndActivoTrue(UUID id, UUID tiendaId);
 
 }
